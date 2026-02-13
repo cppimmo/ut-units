@@ -548,6 +548,10 @@ namespace ut // operators, unit definitions and aliases
     static constexpr qty pound_per_second       = pound / second;
     static constexpr qty pound_per_hour         = pound / hour;
 
+    static constexpr qty torr                   = (101'325.0 / 760.0) * pascal;
+    static constexpr qty millimetre_of_mercury  = torr;
+    static constexpr qty inch_of_mercury        = 25.4 * millimetre_of_mercury;
+
     // Type Aliases for Quantities
     // Here we specify common quantity types to make it easy to declare these
     // in class/structs. In other places template deduction can be used.
@@ -638,6 +642,11 @@ namespace sym
     static constexpr auto fps       = ut::foot_per_second;
     static constexpr auto degF      = ut::fahrenheit;
     static constexpr auto pph       = ut::pound_per_hour;
+	static constexpr auto inHg      = ut::inch_of_mercury;
+
+	// Other (non-SI) Units
+    static constexpr auto Torr      = ut::torr;
+	static constexpr auto mmHg      = ut::millimetre_of_mercury;
 }
 
 // functions
